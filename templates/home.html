@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenetic — Comscore Digital Audience Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,"Plus Jakarta Sans",system-ui,sans-serif;
+  background:#F8FAFC;
+  color:#0F172A;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.ic{width:20px;height:20px;flex:none}
+
+/* ===== 1. STICKY HEADER WITH EXACT TENETIC SVG LOGO ===== */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid #E2E8F0;
+}
+.topbar-in{
+  max-width:1340px;
+  margin:0 auto;
+  padding:0 20px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:none;
+}
+.logo-divider{width:1px;height:24px;background:#E2E8F0}
+.logo-sub{
+  font-size:.63rem;
+  font-weight:700;
+  color:#64748B;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.mainnav{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  margin:0 auto;
+  overflow-x:auto;
+  white-space:nowrap;
+  scrollbar-width:none;
+}
+.mainnav::-webkit-scrollbar{display:none}
+.mainnav a{
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:.86rem;
+  font-weight:600;
+  color:#475569;
+  transition:background .15s,color .15s;
+}
+.mainnav a:hover{background:#EFF6FF;color:#1D4ED8}
+.mainnav a.active{background:#0F172A;color:#fff}
+.nav-right{display:flex;align-items:center;gap:10px;flex:none}
+.conn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:.75rem;
+  font-weight:600;
+  color:#475569;
+  border:1px solid #E2E8F0;
+  background:#fff;
+  border-radius:999px;
+  padding:5px 11px;
+  white-space:nowrap;
+}
+.conn .dot{width:7px;height:7px;border-radius:50%;background:#94A3B8}
+.conn.ok .dot{background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.conn.bad .dot{background:#F59E0B}
+.btn-portal{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#1D4ED8;
+  color:#fff;
+  font-size:.84rem;
+  font-weight:700;
+  padding:8px 14px;
+  border-radius:10px;
+  white-space:nowrap;
+}
+.btn-portal:hover{background:#1E40AF}
+.burger{
+  display:none;
+  background:#fff;
+  border:1px solid #E2E8F0;
+  border-radius:9px;
+  padding:6px;
+}
+
+/* ===== 2. PLATINUM TELEMETRY TICKER ===== */
+.ticker{
+  background:#0B1220;
+  color:#E2E8F0;
+  border-bottom:1px solid #1E293B;
+  font-size:.78rem;
+  overflow-x:auto;
+  white-space:nowrap;
+  scrollbar-width:none;
+}
+.ticker::-webkit-scrollbar{display:none}
+.ticker-in{
+  max-width:1340px;
+  margin:0 auto;
+  padding:9px 20px;
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+.live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(16,185,129,.14);
+  border:1px solid rgba(16,185,129,.35);
+  color:#34D399;
+  font-weight:700;
+  font-size:.7rem;
+  letter-spacing:.06em;
+  padding:3px 9px;
+  border-radius:999px;
+}
+.live-pill .ldot{width:6px;height:6px;border-radius:50%;background:#10B981}
+.tick-item strong{color:#fff;font-weight:700}
+.tick-blue{color:#60A5FA;font-weight:700}
+.tick-green{color:#34D399;font-weight:700}
+.tick-amber{color:#FBBF24;font-weight:700}
+.tick-sep{color:#334155}
+
+/* ===== LAYOUT ===== */
+.wrap{max-width:1340px;margin:0 auto;padding:0 20px}
+.section{padding:64px 0}
+.sec-center{text-align:center;max-width:740px;margin:0 auto 38px}
+.sec-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#EFF6FF;
+  border:1px solid #BFDBFE;
+  color:#1D4ED8;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:5px 13px;
+  border-radius:999px;
+  margin-bottom:14px;
+}
+.sec-eyebrow .edot{width:6px;height:6px;border-radius:50%;background:#2563EB}
+.sec-title{
+  font-family:"Plus Jakarta Sans",Inter,sans-serif;
+  font-size:2.1rem;
+  letter-spacing:-.025em;
+  margin:0 0 10px;
+  color:#0F172A;
+}
+.sec-sub{color:#475569;font-size:.98rem;line-height:1.6;margin:0}
+
+/* ===== 3. HERO SECTION ===== */
+.hero{
+  background:radial-gradient(circle at 50% 0%, rgba(37,99,235,.08) 0%, transparent 55%), #FFFFFF;
+  border-bottom:1px solid #E2E8F0;
+  padding:60px 0 54px;
+}
+.hero-inner{text-align:center;max-width:1000px;margin:0 auto}
+.hero h1{
+  font-family:"Plus Jakarta Sans",Inter,sans-serif;
+  font-size:clamp(2.2rem,4.5vw,3.4rem);
+  line-height:1.12;
+  letter-spacing:-.03em;
+  margin:14px 0 18px;
+  color:#0F172A;
+}
+.hero h1 .grad{
+  background:linear-gradient(135deg,#1D4ED8,#0EA5E9);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-p{
+  color:#475569;
+  font-size:1.05rem;
+  line-height:1.65;
+  max-width:740px;
+  margin:0 auto 28px;
+}
+.hero-p code{
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:.88em;
+  background:#F1F5F9;
+  border:1px solid #E2E8F0;
+  padding:2px 7px;
+  border-radius:6px;
+  color:#0F172A;
+}
+.hero-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.btn-dark{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#0F172A;
+  color:#fff;
+  font-weight:700;
+  font-size:.94rem;
+  padding:13px 24px;
+  border-radius:11px;
+  box-shadow:0 10px 24px rgba(15,23,42,.16);
+  transition:transform .12s,background .15s;
+}
+.btn-dark:hover{background:#1E293B;transform:translateY(-1px)}
+.btn-outline{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#fff;
+  color:#0F172A;
+  border:1px solid #CBD5E1;
+  font-weight:700;
+  font-size:.94rem;
+  padding:13px 24px;
+  border-radius:11px;
+}
+.btn-outline:hover{background:#F8FAFC;border-color:#94A3B8}
+
+/* Dark Showcase Banner (Medallion → Platinum Lakehouse) */
+.showcase{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  background:radial-gradient(circle at 80% 20%, rgba(37,99,235,.35), transparent 50%),
+             linear-gradient(135deg,#0B1220 0%,#1E293B 60%,#0F172A 100%);
+  border:1px solid #1E293B;
+  padding:24px 26px 28px;
+  box-shadow:0 24px 54px rgba(15,23,42,.16);
+  text-align:left;
+}
+.showcase-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:26px;
+}
+.sc-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:rgba(15,23,42,.75);
+  border:1px solid rgba(255,255,255,.14);
+  color:#34D399;
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  padding:5px 11px;
+  border-radius:999px;
+}
+.sc-stream{
+  background:rgba(15,23,42,.75);
+  border:1px solid rgba(255,255,255,.14);
+  color:#CBD5E1;
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:.74rem;
+  padding:5px 11px;
+  border-radius:999px;
+}
+.showcase{width:100%}
+.sc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.sc-card{
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;
+  padding:18px;
+  color:#fff;
+}
+.sc-card .sc-lbl{font-size:.72rem;color:#94A3B8;font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.sc-card .sc-title{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:4px}
+.sc-card .sc-val{font-size:.82rem;font-weight:600;color:#CBD5E1}
+
+/* 4-Card KPI Strip */
+.kpi-strip{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:24px;
+  text-align:left;
+}
+.kpi-box{
+  background:#fff;
+  border:1px solid #E2E8F0;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 6px 20px rgba(15,23,42,.04);
+}
+.kpi-box .k-tag{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#64748B;margin-bottom:8px}
+.kpi-box .k-val{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:1.55rem;font-weight:800;color:#0F172A}
+.kpi-box .k-sub{font-size:.78rem;font-weight:600;margin-top:4px}
+
+/* ===== 4. DATA DOMAINS (3 PHOTO CARDS) ===== */
+.ops-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ops-card{
+  background:#fff;
+  border:1px solid #E2E8F0;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 28px rgba(15,23,42,.04);
+  display:flex;
+  flex-direction:column;
+  transition:transform .16s,box-shadow .16s;
+}
+.ops-card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(15,23,42,.08)}
+.ops-media{position:relative;height:185px;overflow:hidden;background:#0F172A}
+.ops-media img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.ops-badge{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:rgba(15,23,42,.82);
+  color:#fff;
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:6px;
+}
+.ops-body{padding:22px;display:flex;flex-direction:column;flex:1;gap:10px}
+.ops-body h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:1.12rem;margin:0;color:#0F172A}
+.ops-body p{margin:0;color:#475569;font-size:.89rem;line-height:1.58;flex:1}
+.ops-link{display:inline-flex;align-items:center;gap:6px;color:#1D4ED8;font-size:.84rem;font-weight:700;margin-top:6px}
+.ops-link:hover{color:#1E40AF}
+
+/* ===== 5. ALL 6 GENIE AGENTS (BENTO GRID) ===== */
+.solutions-bg{
+  background:#F1F5F9;
+  border-top:1px solid #E2E8F0;
+  border-bottom:1px solid #E2E8F0;
+}
+.sol-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.sol-card{
+  background:#fff;
+  border:1px solid #E2E8F0;
+  border-radius:18px;
+  padding:26px;
+  box-shadow:0 8px 24px rgba(15,23,42,.04);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:border-color .15s,transform .15s;
+}
+.sol-card:hover{border-color:#93C5FD;transform:translateY(-2px)}
+.sol-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sol-head-l{display:flex;align-items:center;gap:12px}
+.sol-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none}
+.sol-card h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:1.06rem;margin:0;color:#0F172A}
+.sol-tag{
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:.66rem;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.sol-card p{margin:0;color:#475569;font-size:.89rem;line-height:1.58}
+.sol-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.sol-open{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:#2563EB}
+.sol-card.orch-wide{
+  grid-column:1 / -1;
+  background:linear-gradient(135deg,#FFFBEB 0%,#FFFFFF 70%);
+  border-color:#FCD34D;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+/* ===== 6. COMPANY LEADERSHIP (WITH REAL PORTRAIT IMAGES) ===== */
+.lead-bg{background:#0B1220;color:#fff;padding:70px 0}
+.lead-bg .sec-eyebrow{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.3);color:#38BDF8}
+.lead-bg .sec-title{color:#fff}
+.lead-bg .sec-sub{color:#94A3B8}
+.lead-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.lead-card{
+  background:#111C2F;
+  border:1px solid #1E293B;
+  border-radius:18px;
+  padding:24px;
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+}
+.lead-photo{
+  width:82px;
+  height:82px;
+  border-radius:14px;
+  object-fit:cover;
+  border:2px solid rgba(56,189,248,.35);
+  flex:none;
+  background:#1E293B;
+}
+.lead-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.lead-card h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:1.08rem;margin:0;color:#fff}
+.lead-pill{
+  font-size:.68rem;
+  font-weight:700;
+  background:rgba(56,189,248,.12);
+  border:1px solid rgba(56,189,248,.28);
+  color:#7DD3FC;
+  padding:3px 9px;
+  border-radius:999px;
+}
+.lead-role{font-size:.82rem;color:#38BDF8;font-weight:600;margin:3px 0 10px}
+.lead-card p{margin:0;color:#CBD5E1;font-size:.86rem;line-height:1.58}
+
+/* ===== 7. FOOTER ===== */
+footer{background:#fff;border-top:1px solid #E2E8F0;padding:22px 0;font-size:.82rem;color:#64748B}
+.foot-in{max-width:1340px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-links a:hover{color:#1D4ED8}
+
+/* ===== 8. FLOATING TENETIC AI CHATBOT (25% WIDTH × 55% HEIGHT) ===== */
+.chat-fab{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:90;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#0B1220;
+  color:#fff;
+  border:1px solid #334155;
+  border-radius:999px;
+  padding:9px 18px 9px 10px;
+  font-weight:700;
+  font-size:.86rem;
+  box-shadow:0 14px 32px rgba(15,23,42,.28);
+  transition:transform .15s,background .15s;
+}
+.chat-fab:hover{background:#1E293B;transform:translateY(-2px)}
+.chat-fab .fab-logo{background:#fff;color:#0F172A;font-size:.66rem;font-weight:800;letter-spacing:.04em;padding:5px 8px;border-radius:999px}
+.chat-fab .fab-dot{width:8px;height:8px;border-radius:50%;background:#10B981}
+
+.chat-panel{
+  position:fixed;
+  right:20px;
+  bottom:78px;
+  z-index:95;
+  width:25vw;
+  min-width:320px;
+  max-width:440px;
+  height:55vh;
+  min-height:420px;
+  max-height:660px;
+  background:#fff;
+  border:1px solid #CBD5E1;
+  border-radius:18px;
+  box-shadow:0 24px 60px rgba(15,23,42,.24);
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+}
+.chat-panel.open{display:flex}
+.chat-panel.fullscreen{width:min(900px,92vw);max-width:none;height:82vh;max-height:none;right:4vw;bottom:9vh}
+.chat-head{background:#0B1220;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.chat-head-l{display:flex;align-items:center;gap:10px;min-width:0}
+.chat-avatar{background:#fff;color:#0F172A;font-size:.62rem;font-weight:800;padding:6px 7px;border-radius:8px;flex:none}
+.chat-title{font-weight:700;font-size:.86rem;display:flex;align-items:center;gap:6px}
+.chat-title .cdot{width:7px;height:7px;border-radius:50%;background:#10B981}
+.chat-sub{font-size:.68rem;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head-btns{display:flex;align-items:center;gap:6px;flex:none}
+.ch-btn{background:#1E293B;color:#E2E8F0;border:1px solid #334155;border-radius:8px;padding:5px 8px;font-size:.7rem;font-weight:600}
+.ch-btn:hover{background:#334155;color:#fff}
+.ch-btn.blue{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.chat-body{flex:1;overflow-y:auto;padding:14px;background:#F8FAFC;display:flex;flex-direction:column;gap:10px}
+.cmsg{max-width:90%;padding:10px 12px;border-radius:12px;font-size:.82rem;line-height:1.5;word-break:break-word}
+.cmsg.bot{align-self:flex-start;background:#fff;border:1px solid #E2E8F0;color:#1E293B;border-bottom-left-radius:4px}
+.cmsg.user{align-self:flex-end;background:#1D4ED8;color:#fff;border-bottom-right-radius:4px}
+.route-card{margin-top:8px;padding:9px 10px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px}
+.route-card .rc-label{font-size:.72rem;font-weight:800;color:#1D4ED8;margin-bottom:4px}
+.route-card .rc-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.rc-btn{display:inline-flex;align-items:center;gap:4px;background:#2563EB;color:#fff;font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:7px}
+.rc-btn.alt{background:#fff;color:#0F172A;border:1px solid #CBD5E1}
+.chat-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#fff;border-top:1px solid #E2E8F0;flex:none}
+.chip{background:#F1F5F9;border:1px solid #E2E8F0;color:#334155;font-size:.71rem;font-weight:600;padding:4px 9px;border-radius:999px}
+.chip:hover{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
+.chat-form{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #E2E8F0;flex:none}
+.chat-form input{flex:1;min-width:0;border:1px solid #CBD5E1;border-radius:9px;padding:8px 11px;font:inherit;font-size:.82rem}
+.chat-form input:focus{outline:2px solid #BFDBFE;border-color:#1D4ED8}
+.chat-send{background:#1D4ED8;color:#fff;border:0;border-radius:9px;padding:0 13px;font-weight:700;font-size:.82rem}
+
+@media(max-width:1100px){
+  .sc-grid,.ops-grid{grid-template-columns:1fr}
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+  .sol-grid,.lead-grid{grid-template-columns:1fr}
+  .chat-panel{width:340px;min-width:0;right:14px;bottom:74px}
+}
+@media(max-width:860px){
+  .mainnav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 16px;border-bottom:1px solid #E2E8F0}
+  .mainnav.show{display:flex}
+  .burger{display:block}
+  .conn,.logo-divider,.logo-sub{display:none}
+  .chat-panel{width:calc(100vw - 24px);right:12px;height:62vh}
+}
+@media(max-width:560px){
+  .kpi-strip{grid-template-columns:1fr}
+  .lead-card{flex-direction:column}
+  .btn-portal{display:none}
+}
+
+/* ===== TOP-1% INTERACTIVE UPGRADE ===== */
+:root{--navy:#0F172A;--blue:#2563EB;--teal:#0D9488;--amber:#F59E0B;--line:#E2E8F0;--muted:#475569}
+:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px;border-radius:8px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(720px 360px at 15% 0%,rgba(37,99,235,.16),transparent 60%),radial-gradient(640px 340px at 88% 8%,rgba(13,148,136,.14),transparent 60%),radial-gradient(520px 300px at 55% 110%,rgba(245,158,11,.12),transparent 60%),#fff}
+.hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 180deg at 50% 50%,transparent 0deg,rgba(37,99,235,.07) 70deg,transparent 140deg,rgba(13,148,136,.06) 220deg,transparent 300deg);animation:meshSpin 26s linear infinite;pointer-events:none}
+@keyframes meshSpin{to{transform:rotate(360deg)}}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:1340px}
+.true-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:none;margin:0 auto 34px}
+.true-count{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.true-count b{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:1.7rem;color:var(--navy)}
+.true-count span{font-size:.76rem;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.06em}
+.finder{max-width:980px;margin:0 auto 26px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 36px rgba(15,23,42,.06)}
+.finder-row{display:flex;gap:10px;align-items:center}
+.finder-row svg{flex:none;color:#64748B}
+.finder input{flex:1;min-width:0;border:1.5px solid #CBD5E1;border-radius:12px;padding:12px 14px;font:inherit}
+.finder input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+.goal-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.goal-pill{border:1px solid var(--line);background:#F8FAFC;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700;color:#334155}
+.goal-pill[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.finder-status{margin-top:11px;font-size:.82rem;color:#64748B;font-weight:600}
+.sol-card{transform-style:preserve-3d;will-change:transform}
+.sol-card.hidden-card{display:none}
+.sol-card.match-glow{border-color:#38BDF8;box-shadow:0 0 0 3px rgba(56,189,248,.22),0 18px 40px rgba(15,23,42,.1)}
+.no-results{display:none;text-align:center;padding:28px;color:var(--muted);font-weight:600}
+.no-results.show{display:block}
+.pipe-steps{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:18px}
+.pipe-step{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:15px 8px;text-align:center;font-weight:800;font-size:.82rem;color:#334155;transition:.18s}
+.pipe-step small{display:block;font-weight:600;color:#64748B;margin-top:4px;font-size:.68rem;line-height:1.35}
+.pipe-step:hover{border-color:#93C5FD;transform:translateY(-2px)}
+.pipe-step[aria-selected="true"]{background:linear-gradient(160deg,#0F172A,#1E3A8A);color:#fff;border-color:#0F172A;box-shadow:0 16px 34px rgba(15,23,42,.22)}
+.pipe-step[aria-selected="true"] small{color:#BFDBFE}
+.pipe-progress{height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.pipe-progress i{display:block;height:100%;width:14.28%;background:linear-gradient(90deg,#2563EB,#0D9488,#F59E0B);border-radius:999px;transition:width .45s ease}
+.pipe-detail{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;background:#0B1220;color:#E2E8F0;border-radius:22px;padding:28px;box-shadow:0 24px 54px rgba(15,23,42,.18)}
+.pipe-detail h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:#fff;font-size:1.45rem;margin:0 0 10px}
+.pipe-detail p{line-height:1.65;color:#CBD5E1;margin:0}
+.pipe-tech{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:18px}
+.pipe-tech b{color:#7DD3FC;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.pipe-tech ul{margin:10px 0 0;padding-left:18px;line-height:1.75;color:#E2E8F0;font-size:.9rem}
+.demo-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 20px 48px rgba(15,23,42,.07)}
+.sample-tag{display:inline-flex;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.demo-tabs,.gallery-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.demo-tab,.gallery-tab{border:1px solid var(--line);background:#F8FAFC;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.83rem;color:#334155}
+.demo-tab[aria-selected="true"],.gallery-tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.bar-row{display:grid;grid-template-columns:150px 1fr 110px;gap:14px;align-items:center;margin:14px 0}
+.bar-row label{font-weight:700;font-size:.88rem}
+.bar-track{height:26px;background:#F1F5F9;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.bar-val{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.demo-note{margin-top:18px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:14px 16px;color:#1E3A8A;line-height:1.6;font-size:.9rem}
+.gallery-panel{display:none}
+.gallery-panel.show{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.q-link{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 18px;font-weight:650;line-height:1.45;box-shadow:0 8px 22px rgba(15,23,42,.04);transition:.16s}
+.q-link:hover{border-color:#93C5FD;transform:translateY(-2px);color:#1D4ED8}
+.q-link span:last-child{color:var(--blue);font-weight:900}
+#integrity{padding-bottom:72px}
+.integrity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;align-items:stretch}
+.rule-card{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:230px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(15,23,42,.06);text-align:left}
+.rule-card h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;margin:0;font-size:1.08rem;line-height:1.35;color:var(--navy);overflow-wrap:break-word}
+.rule-card p{margin:0;line-height:1.6;font-size:.9rem;color:var(--muted);overflow-wrap:break-word}
+.rule-toggle{margin-top:auto;align-self:flex-start;border:0;background:transparent;padding:4px 0;font-size:.76rem;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.rule-toggle:hover{color:#1D4ED8;text-decoration:underline}
+.rule-panel{display:none;background:linear-gradient(155deg,#0F172A,#164E63);border-radius:14px;padding:16px}
+.rule-panel.open{display:block}
+.rule-panel b{display:block;color:#7DD3FC;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+.rule-panel p{color:#E2E8F0;font-size:.88rem}
+.faq-list{max-width:880px;margin:0 auto;display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:#fff;border:0;padding:19px 20px;text-align:left;font-weight:800;color:var(--navy)}
+.faq-a{display:none;padding:0 20px 19px;color:var(--muted);line-height:1.65}
+.faq-item.open .faq-a{display:block}
+.faq-icon{font-size:1.25rem;color:var(--blue);transition:transform .25s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.back-top{position:fixed;left:20px;bottom:22px;z-index:80;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);box-shadow:0 14px 32px rgba(15,23,42,.16);display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.22s}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+.mainnav a.section-active{background:#EFF6FF;color:#1D4ED8}
+@media(max-width:1100px){.pipe-steps{grid-template-columns:repeat(4,1fr)}.integrity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase .sc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:768px){.true-counts{grid-template-columns:repeat(2,1fr)}.pipe-detail{grid-template-columns:1fr}.gallery-panel.show{grid-template-columns:1fr}.bar-row{grid-template-columns:104px 1fr 82px;gap:9px}.showcase .sc-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.pipe-steps{grid-template-columns:repeat(2,1fr)}.integrity-grid{grid-template-columns:minmax(0,1fr)}.true-counts{grid-template-columns:repeat(2,1fr)}.demo-card,.pipe-detail{padding:20px}.bar-row{grid-template-columns:88px 1fr 72px}.bar-row label{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+
+<!-- ===== STICKY TOP HEADER WITH REDESIGNED TENETIC SVG LOGO ===== -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="/" aria-label="Tenetic Home">
+      <!-- Exact SVG recreation of TENETIC tapered bars + dots logo -->
+      <svg width="132" height="30" viewBox="0 0 185 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TENETIC">
+        <defs>
+          <linearGradient id="tg1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#1E3A8A"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="7" width="32" height="5" rx="2.5" fill="url(#tg1)"/>
+        <circle cx="38" cy="9.5" r="2.6" fill="#1E3A8A"/>
+        <circle cx="45" cy="9.5" r="2.4" fill="#1D4ED8"/>
+        <rect x="10" y="16" width="24" height="5" rx="2.5" fill="url(#tg1)"/>
+        <circle cx="38" cy="18.5" r="2.6" fill="#1E3A8A"/>
+        <rect x="18" y="25" width="16" height="5" rx="2.5" fill="url(#tg1)"/>
+        <circle cx="38" cy="27.5" r="2.6" fill="#1E3A8A"/>
+        <text x="53" y="29" fill="#1E3A8A" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="600" font-size="25" letter-spacing="1.2">TENETIC</text>
+        <text x="169" y="16" fill="#64748B" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">TM</text>
+      </svg>
+      <span class="logo-divider"></span>
+      <span class="logo-sub">Comscore Intelligence</span>
+    </a>
+
+    <nav class="mainnav" id="mainNav" aria-label="Main">
+      <a href="/" class="active">Home</a>
+      <a href="/agent/executive">Executive</a>
+      <a href="/agent/platform">Platform</a>
+      <a href="/agent/regional">Regional</a>
+      <a href="/agent/category">Category</a>
+      <a href="/agent/engagement">Engagement</a>
+      <a href="/agent/orchestrator">Orchestrator</a>
+    </nav>
+
+    <div class="nav-right">
+      <span class="conn" id="connStatus">
+        <span class="dot"></span>
+        <span id="connText">Checking</span>
+      </span>
+      <a class="btn-portal" href="/agent/orchestrator">Launch Portal</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== PLATINUM STATUS TICKER ===== -->
+<div class="ticker">
+  <div class="ticker-in">
+    <span class="live-pill"><span class="ldot"></span>DATABRICKS PLATINUM</span>
+    <span class="tick-item">Layer: <strong>workspace.tenetic_platinum</strong></span>
+    <span class="tick-sep">|</span>
+    <span class="tick-item">Genie Agents: <span class="tick-blue">6 Active</span></span>
+    <span class="tick-sep">|</span>
+    <span class="tick-item">Platinum Tables: <span class="tick-green">5 Governed &amp; Deduplicated</span></span>
+    <span class="tick-sep">|</span>
+    <span class="tick-item">Access: <span class="tick-amber">Read-Only Unity Catalog</span></span>
+  </div>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="sec-eyebrow"><span class="edot"></span>Powered by Databricks Platinum &amp; Genie AI</div>
+    <h1>Turn Raw Digital Audience Data Into <span class="grad">Instant Decisions</span></h1>
+    <p class="hero-p">
+      Ask questions in plain English. Six specialist Genie Agents query your governed Platinum layer
+      (<code>workspace.tenetic_platinum</code>) and return clear business summaries, interactive charts, data tables, and transparent SQL.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-dark" href="/agent/orchestrator">Launch Unified Orchestrator &rarr;</a>
+      <a class="btn-outline" href="#agents">Explore All 6 Agents</a>
+    </div>
+
+
+    <div class="true-counts" aria-label="Platform facts">
+      <div class="true-count"><b><span data-count="6">0</span></b><span>Genie Agents</span></div>
+      <div class="true-count"><b><span data-count="5">0</span></b><span>Platinum Tables</span></div>
+      <div class="true-count"><b><span data-count="4">0</span></b><span>Platform Views</span></div>
+      <div class="true-count"><b><span data-count="7">0</span></b><span>Pipeline Stages</span></div>
+    </div>
+
+    <!-- Medallion → Platinum Showcase Card -->
+    <div class="showcase">
+      <div class="showcase-top">
+        <span class="sc-badge"><span class="ldot" style="width:7px;height:7px;border-radius:50%;background:#10B981"></span>MEDALLION TO PLATINUM PIPELINE</span>
+        <span class="sc-stream">Databricks Serverless SQL &middot; Genie AI</span>
+      </div>
+      <div class="sc-grid">
+        <div class="sc-card">
+          <div class="sc-lbl">Step 1 &middot; Natural Language</div>
+          <div class="sc-title">Ask in Plain English</div>
+          <div class="sc-val">Pick any department agent and ask in plain English — zero SQL required.</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-lbl">Step 2 &middot; Governed Query</div>
+          <div class="sc-title">Genie Queries Platinum</div>
+          <div class="sc-val">Read-only SQL executes against deduplicated Comscore Platinum tables.</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-lbl">Step 3 &middot; Decision Ready</div>
+          <div class="sc-title">Charts, Tables &amp; SQL</div>
+          <div class="sc-val">Multi-color Chart.js visuals, CSV export, and collapsible SQL transparency.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Card KPI Strip -->
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="k-tag">Genie Agents</div>
+        <div class="k-val">6 Agents</div>
+        <div class="k-sub" style="color:#1D4ED8">5 Specialists + 1 Orchestrator</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-tag">Data Layer</div>
+        <div class="k-val">5 Tables</div>
+        <div class="k-sub" style="color:#059669">Governed Platinum Layer</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-tag">Platforms</div>
+        <div class="k-val">Cross-Device</div>
+        <div class="k-sub" style="color:#7C3AED">Desktop, Mobile Web &amp; App</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-tag">Security</div>
+        <div class="k-val">Read-Only</div>
+        <div class="k-sub" style="color:#D97706">Unity Catalog Governed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DIGITAL AUDIENCE INTELLIGENCE DOMAINS (3 PHOTO CARDS) ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-center">
+      <div class="sec-eyebrow"><span class="edot"></span>Comscore Audience Analytics</div>
+      <h2 class="sec-title">Built Around Your Real Business Questions</h2>
+      <p class="sec-sub">Every card below links directly into a live specialist Genie Agent connected to your Platinum tables.</p>
+    </div>
+
+    <div class="ops-grid">
+      <article class="ops-card">
+        <div class="ops-media">
+          <img src="https://thumbs.dreamstime.com/z/professional-man-wearing-virtual-reality-headset-exploring-real-estate-investment-concepts-digital-property-management-475664675.jpg?ct=jpeg" alt="Digital audience analytics dashboard">
+          <span class="ops-badge">Executive &amp; Growth</span>
+        </div>
+        <div class="ops-body">
+          <h3>Digital Property Rankings &amp; Share</h3>
+          <p>Track top digital properties by unique visitors, audience share, rankings, and month-over-month growth trends.</p>
+          <a class="ops-link" href="/agent/executive">Open Executive Agent &rarr;</a>
+        </div>
+      </article>
+
+      <article class="ops-card">
+        <div class="ops-media">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Global regional markets">
+          <span class="ops-badge">Regional Reach</span>
+        </div>
+        <div class="ops-body">
+          <h3>Country &amp; Regional Market Insights</h3>
+          <p>Compare deduplicated Total Digital audience size and reach percentage across global countries and regions.</p>
+          <a class="ops-link" href="/agent/regional">Open Regional Agent &rarr;</a>
+        </div>
+      </article>
+
+      <article class="ops-card">
+        <div class="ops-media">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Cross-platform strategy team">
+          <span class="ops-badge">Cross-Platform</span>
+        </div>
+        <div class="ops-body">
+          <h3>Desktop, Mobile Web &amp; App Fusion</h3>
+          <p>Analyze where users engage across platforms without double-counting visitors across individual devices.</p>
+          <a class="ops-link" href="/agent/platform">Open Platform Agent &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ALL 6 SPECIALIST GENIE AGENTS ===== -->
+<section class="section solutions-bg" id="agents">
+  <div class="wrap">
+    <div class="sec-center">
+      <div class="sec-eyebrow"><span class="edot"></span>Specialist Genie Agents</div>
+      <h2 class="sec-title">Choose the Right Agent for Your Question</h2>
+      <p class="sec-sub">Each agent focuses on one governed Platinum table—or launch the Unified Orchestrator for cross-business analysis.</p>
+    </div>
+
+
+    <div class="finder reveal" aria-label="Agent finder">
+      <div class="finder-row">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <label for="agentSearch" style="position:absolute;left:-9999px">Search agents</label>
+        <input id="agentSearch" type="search" placeholder="Search by goal, metric, table or keyword — try “reach”, “News” or “visits”" autocomplete="off">
+      </div>
+      <div class="goal-pills" role="group" aria-label="Filter agents by goal">
+        <button class="goal-pill" type="button" data-goal="all" aria-pressed="true">All Agents</button>
+        <button class="goal-pill" type="button" data-goal="rankings" aria-pressed="false">Rankings</button>
+        <button class="goal-pill" type="button" data-goal="platforms" aria-pressed="false">Platforms</button>
+        <button class="goal-pill" type="button" data-goal="countries" aria-pressed="false">Countries</button>
+        <button class="goal-pill" type="button" data-goal="categories" aria-pressed="false">Categories</button>
+        <button class="goal-pill" type="button" data-goal="engagement" aria-pressed="false">Engagement</button>
+        <button class="goal-pill" type="button" data-goal="cross-business" aria-pressed="false">Cross-business</button>
+      </div>
+      <div class="finder-status" id="finderStatus" aria-live="polite">Showing all 6 agents</div>
+    </div>
+    <div class="sol-grid" id="agentGrid">
+      <article class="sol-card" data-agent="executive" data-goal="rankings" data-search="executive leadership rankings share growth mom yoy top properties unique visitors plat_executive_kpis">
+        <div class="sol-head">
+          <div class="sol-head-l">
+            <span class="sol-icon" style="background:#EFF6FF;color:#2563EB">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19h16M7 15v-4M12 15V7M17 15v-6"/></svg>
+            </span>
+            <h3>Executive &amp; Leadership</h3>
+          </div>
+          <span class="sol-tag" style="background:#EFF6FF;color:#1D4ED8">plat_executive_kpis</span>
+        </div>
+        <p>Rankings, unique visitors, audience share, and month-over-month performance of leading digital properties.</p>
+        <div class="sol-foot">
+          <a class="sol-open" href="/agent/executive">Open Executive Agent &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sol-card" data-agent="platform" data-goal="platforms" data-search="platform desktop mobile web app total digital device reach plat_platform_performance">
+        <div class="sol-head">
+          <div class="sol-head-l">
+            <span class="sol-icon" style="background:#F5F3FF;color:#7C3AED">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
+            </span>
+            <h3>Product &amp; Platform Strategy</h3>
+          </div>
+          <span class="sol-tag" style="background:#F5F3FF;color:#6D28D9">plat_platform_performance</span>
+        </div>
+        <p>Desktop, Mobile Web, Mobile App, and deduplicated Total Digital unique visitors compared side by side.</p>
+        <div class="sol-foot">
+          <a class="sol-open" href="/agent/platform" style="color:#7C3AED">Open Platform Agent &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sol-card" data-agent="regional" data-goal="countries" data-search="regional country countries region market geography reach plat_regional_audience">
+        <div class="sol-head">
+          <div class="sol-head-l">
+            <span class="sol-icon" style="background:#ECFEFF;color:#0891B2">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+            </span>
+            <h3>Regional Marketing &amp; Growth</h3>
+          </div>
+          <span class="sol-tag" style="background:#ECFEFF;color:#0E7490">plat_regional_audience</span>
+        </div>
+        <p>Compare countries and regions on deduplicated Total Digital audience size and average reach percentage.</p>
+        <div class="sol-foot">
+          <a class="sol-open" href="/agent/regional" style="color:#0891B2">Open Regional Agent &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sol-card" data-agent="category" data-goal="categories" data-search="category subcategory news retail domain benchmark industry plat_category_benchmarks">
+        <div class="sol-head">
+          <div class="sol-head-l">
+            <span class="sol-icon" style="background:#FDF2F8;color:#DB2777">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12.6 3.5H5a1.5 1.5 0 0 0-1.5 1.5v7.6l8.5 8.5 8.5-8.5-7.9-7.9Z"/><circle cx="8" cy="8" r="1.3"/></svg>
+            </span>
+            <h3>Media &amp; Category Intelligence</h3>
+          </div>
+          <span class="sol-tag" style="background:#FDF2F8;color:#BE185D">plat_category_benchmarks</span>
+        </div>
+        <p>Benchmark industry sub-categories (such as News and Retail) and leading domains across global markets.</p>
+        <div class="sol-foot">
+          <a class="sol-open" href="/agent/category" style="color:#DB2777">Open Category Agent &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sol-card" data-agent="engagement" data-goal="engagement" data-search="engagement visits visits per visitor loyalty content plat_content_engagement">
+        <div class="sol-head">
+          <div class="sol-head-l">
+            <span class="sol-icon" style="background:#ECFDF5;color:#059669">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
+            </span>
+            <h3>Engagement &amp; Content Analytics</h3>
+          </div>
+          <span class="sol-tag" style="background:#ECFDF5;color:#047857">plat_content_engagement</span>
+        </div>
+        <p>Analyze total visits, visits per visitor, and audience loyalty across digital properties and platforms.</p>
+        <div class="sol-foot">
+          <a class="sol-open" href="/agent/engagement" style="color:#059669">Open Engagement Agent &rarr;</a>
+        </div>
+      </article>
+
+      <article class="sol-card" data-agent="orchestrator" data-goal="cross-business" data-search="orchestrator cross business all tables combined multi domain" style="border-color:#FCD34D;background:linear-gradient(135deg,#FFFBEB 0%,#FFFFFF 75%)">
+        <div class="sol-head">
+          <div class="sol-head-l">
+            <span class="sol-icon" style="background:#FEF3C7;color:#D97706">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="M12 7.3v4.2M12 11.5 6.5 16.9M12 11.5l5.5 5.4"/></svg>
+            </span>
+            <h3>Tenetic Unified Orchestrator</h3>
+          </div>
+          <span class="sol-tag" style="background:#FEF3C7;color:#92400E">All 5 Platinum Tables</span>
+        </div>
+        <p>Ask cross-business questions combining rankings, platform splits, regional markets, categories, and engagement in one view.</p>
+        <div class="sol-foot">
+          <a class="sol-open" href="/agent/orchestrator" style="color:#B45309">Launch Orchestrator &rarr;</a>
+        </div>
+      </article>
+    </div>
+    <div class="no-results" id="noResults">No agent matches that search. Try a goal above, or launch the Unified Orchestrator for a cross-business question.</div>
+  </div>
+</section>
+
+
+<!-- ===== INTERACTIVE PIPELINE EXPLORER ===== -->
+<section class="section" id="pipeline">
+  <div class="wrap">
+    <div class="sec-center reveal">
+      <div class="sec-eyebrow"><span class="edot"></span>How Tenetic Works</div>
+      <h2 class="sec-title">From Raw Comscore Data to a Governed Answer</h2>
+      <p class="sec-sub">Click each stage to explore the Databricks Medallion journey — Bronze to Silver to Gold to Platinum — and how Genie turns a plain-English question into a transparent, decision-ready answer.</p>
+    </div>
+    <div class="pipe-steps" role="tablist" aria-label="Pipeline stages" id="pipeSteps"></div>
+    <div class="pipe-progress" aria-hidden="true"><i id="pipeBar"></i></div>
+    <div class="pipe-detail reveal" id="pipeDetail" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===== SAMPLE ANSWER DEMO ===== -->
+<section class="section solutions-bg" id="demo">
+  <div class="wrap">
+    <div class="sec-center reveal">
+      <div class="sec-eyebrow"><span class="edot"></span>Answer Experience</div>
+      <h2 class="sec-title">See How an Answer Looks</h2>
+      <p class="sec-sub">A visual preview of the platform comparison experience. Switch the example property to see why deduplicated Total Digital is not a simple sum of platforms.</p>
+    </div>
+    <div class="demo-card reveal">
+      <span class="sample-tag">Sample illustrative data — not live</span>
+      <div class="demo-tabs" role="tablist" aria-label="Sample property examples" id="demoTabs">
+        <button class="demo-tab" type="button" role="tab" data-demo="news" aria-selected="true">Sample News Property</button>
+        <button class="demo-tab" type="button" role="tab" data-demo="retail" aria-selected="false">Sample Retail Property</button>
+        <button class="demo-tab" type="button" role="tab" data-demo="sports" aria-selected="false">Sample Sports Property</button>
+      </div>
+      <div id="demoBars" aria-live="polite"></div>
+      <div class="demo-note" id="demoNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GUIDED QUESTION GALLERY ===== -->
+<section class="section" id="questions">
+  <div class="wrap">
+    <div class="sec-center reveal">
+      <div class="sec-eyebrow"><span class="edot"></span>Guided Questions</div>
+      <h2 class="sec-title">Start With a Question That Already Works</h2>
+      <p class="sec-sub">Pick an agent, choose a business question, and it opens in that agent ready to ask — no SQL and no blank-page problem.</p>
+    </div>
+    <div class="gallery-tabs" role="tablist" aria-label="Guided questions by agent" id="galleryTabs"></div>
+    <div id="galleryPanels"></div>
+  </div>
+</section>
+
+
+<!-- ===== LEADERSHIP (REAL PORTRAIT IMAGES) ===== -->
+<section class="lead-bg" id="leadership">
+  <div class="wrap">
+    <div style="max-width:640px;margin-bottom:34px">
+      <div class="sec-eyebrow">Tenetic &middot; Leadership</div>
+      <h2 class="sec-title">Company Leadership</h2>
+      <p class="sec-sub">Led by experienced media analytics and data lakehouse leaders focused on trusted, governed intelligence.</p>
+    </div>
+
+    <div class="lead-grid">
+      <article class="lead-card">
+        <img class="lead-photo" src="https://images.pexels.com/photos/26692091/pexels-photo-26692091.jpeg" alt="Ted Johnson, Co-Founder and CEO">
+        <div>
+          <div class="lead-head">
+            <h4>Ted Johnson</h4>
+            <span class="lead-pill">Executive Lead</span>
+          </div>
+          <div class="lead-role">Co-Founder &amp; Chief Executive Officer</div>
+          <p>Over 20 years of experience in audience measurement and digital analytics, helping enterprises turn complex metrics into confident decisions.</p>
+        </div>
+      </article>
+
+      <article class="lead-card">
+        <img class="lead-photo" src="https://images.pexels.com/photos/8112143/pexels-photo-8112143.jpeg" alt="Chris Allison, Chief Technology Officer">
+        <div>
+          <div class="lead-head">
+            <h4>Chris Allison</h4>
+            <span class="lead-pill">Tech Leadership</span>
+          </div>
+          <div class="lead-role">Chief Technology Officer</div>
+          <p>Leads lakehouse engineering and Databricks Delta Lake architecture, powering governed Platinum analytics and multi-agent AI workflows.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-center reveal">
+      <div class="sec-eyebrow"><span class="edot"></span>Questions, Answered</div>
+      <h2 class="sec-title">Frequently Asked Questions</h2>
+      <p class="sec-sub">How Genie works, where the data comes from, and how every answer stays transparent.</p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="foot-in">
+    <div><strong>TENETIC&trade;</strong> &nbsp;|&nbsp; Tenetic Comscore Intelligence &middot; Databricks Platinum &amp; Genie AI &middot; Read-only governed analytics</div>
+    <div class="foot-links">
+      <a href="/agent/executive">Executive</a>
+      <a href="/agent/platform">Platform</a>
+      <a href="/agent/regional">Regional</a>
+      <a href="/agent/category">Category</a>
+      <a href="/agent/engagement">Engagement</a>
+      <a href="/agent/orchestrator">Orchestrator</a>
+    </div>
+  </div>
+</footer>
+
+
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ===== FLOATING TENETIC AI CHATBOT (25% WIDTH × 55% HEIGHT) ===== -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open Tenetic AI Assistant">
+  <span class="fab-logo">TENETIC</span>
+  <span>Ask Tenetic AI</span>
+  <span class="fab-dot"></span>
+</button>
+
+<aside class="chat-panel" id="chatPanel" aria-label="Tenetic AI Assistant">
+  <div class="chat-head">
+    <div class="chat-head-l">
+      <div class="chat-avatar">TENETIC</div>
+      <div style="min-width:0">
+        <div class="chat-title">Tenetic AI Assistant <span class="cdot"></span></div>
+        <div class="chat-sub">Genie Agent Guide</div>
+      </div>
+    </div>
+    <div class="chat-head-btns">
+      <button class="ch-btn blue" id="btnFullscreen" type="button">Fullscreen</button>
+      <button class="ch-btn" id="btnCloseChat" type="button">&times;</button>
+    </div>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <div class="cmsg bot">
+      Welcome to <strong>Tenetic AI</strong>. Ask what you want to analyze, and I'll recommend the exact specialist Genie Agent for your question.
+    </div>
+  </div>
+
+  <div class="chat-chips">
+    <button class="chip" type="button" data-q="Top 10 properties by unique visitors">Top Properties</button>
+    <button class="chip" type="button" data-q="Compare Desktop vs Mobile Web reach">Platforms</button>
+    <button class="chip" type="button" data-q="Which countries have the largest audience?">Regions</button>
+    <button class="chip" type="button" data-q="Compare News and Retail subcategories">Categories</button>
+    <button class="chip" type="button" data-q="Total visits and visits per visitor">Engagement</button>
+  </div>
+
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Message Tenetic AI..." autocomplete="off">
+    <button class="chat-send" type="submit">&rarr;</button>
+  </form>
+</aside>
+
+<script>
+document.getElementById("burgerBtn").addEventListener("click", function () {
+  document.getElementById("mainNav").classList.toggle("show");
+});
+
+fetch("/health")
+  .then(function (r) { return r.json(); })
+  .then(function (h) {
+    var el = document.getElementById("connStatus"), t = document.getElementById("connText");
+    if (h.databricks_configured) { el.classList.add("ok"); t.textContent = "Live"; }
+    else { el.classList.add("bad"); t.textContent = "Not Configured"; }
+  })
+  .catch(function () {
+    document.getElementById("connStatus").classList.add("bad");
+    document.getElementById("connText").textContent = "Offline";
+  });
+
+var fab = document.getElementById("chatFab"),
+    panel = document.getElementById("chatPanel"),
+    closeBtn = document.getElementById("btnCloseChat"),
+    fsBtn = document.getElementById("btnFullscreen"),
+    body = document.getElementById("chatBody"),
+    form = document.getElementById("chatForm"),
+    input = document.getElementById("chatInput");
+
+fab.addEventListener("click", function () { panel.classList.toggle("open"); });
+closeBtn.addEventListener("click", function () { panel.classList.remove("open"); panel.classList.remove("fullscreen"); fsBtn.textContent = "Fullscreen"; });
+fsBtn.addEventListener("click", function () {
+  panel.classList.toggle("fullscreen");
+  fsBtn.textContent = panel.classList.contains("fullscreen") ? "Exit Full" : "Fullscreen";
+});
+
+var ROUTES = [
+  { key: "platform", name: "Product & Platform Strategy", url: "/agent/platform", table: "plat_platform_performance",
+    words: ["desktop", "mobile", "app", "web", "platform", "device", "total digital"] },
+  { key: "regional", name: "Regional Marketing & Growth", url: "/agent/regional", table: "plat_regional_audience",
+    words: ["country", "region", "india", "us", "united states", "uk", "market", "geo"] },
+  { key: "category", name: "Media & Category Intelligence", url: "/agent/category", table: "plat_category_benchmarks",
+    words: ["category", "subcategory", "news", "retail", "domain", "industry", "benchmark"] },
+  { key: "engagement", name: "Engagement & Content Analytics", url: "/agent/engagement", table: "plat_content_engagement",
+    words: ["visit", "engagement", "loyalty", "retention", "session", "per visitor"] },
+  { key: "executive", name: "Executive & Leadership", url: "/agent/executive", table: "plat_executive_kpis",
+    words: ["top", "rank", "share", "growth", "mom", "yoy", "leader", "property", "properties", "unique visitor"] }
+];
+
+function localRoute(q) {
+  var low = q.toLowerCase(), best = null, bestScore = 0;
+  ROUTES.forEach(function (r) {
+    var score = r.words.reduce(function (s, w) { return s + (low.indexOf(w) !== -1 ? 1 : 0); }, 0);
+    if (score > bestScore) { bestScore = score; best = r; }
+  });
+  if (!best || bestScore === 0) {
+    return { name: "Tenetic Unified Orchestrator", url: "/agent/orchestrator", table: "all 5 Platinum tables",
+      reply: "Best fit is the Unified Orchestrator — it queries across all 5 Platinum tables together." };
+  }
+  return { name: best.name, url: best.url, table: best.table,
+    reply: "Best fit for your question is " + best.name + " (" + best.table + ")." };
+}
+
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function addMsg(html, who) {
+  var d = document.createElement("div");
+  d.className = "cmsg " + who;
+  d.innerHTML = html;
+  body.appendChild(d);
+  body.scrollTop = body.scrollHeight;
+}
+function handleQuery(q) {
+  q = q.trim();
+  if (!q) return;
+  addMsg(esc(q), "user");
+  input.value = "";
+  var r = localRoute(q);
+  var url = r.url + "?q=" + encodeURIComponent(q);
+  setTimeout(function () {
+    addMsg(esc(r.reply) +
+      '<div class="route-card"><div class="rc-label">Recommended: ' + esc(r.name) + '</div>' +
+      '<div style="font-size:.72rem;color:#475569">Table: <code>' + esc(r.table) + '</code></div>' +
+      '<div class="rc-actions"><a class="rc-btn" href="' + url + '">Launch Agent &rarr;</a>' +
+      '<a class="rc-btn alt" href="/agent/orchestrator?q=' + encodeURIComponent(q) + '">Orchestrator</a></div></div>', "bot");
+  }, 180);
+}
+form.addEventListener("submit", function (e) { e.preventDefault(); handleQuery(input.value); });
+document.querySelectorAll(".chip").forEach(function (c) {
+  c.addEventListener("click", function () { handleQuery(c.getAttribute("data-q")); });
+});
+</script>
+
+<script>
+/* ===== TOP-1% INTERACTIVE UPGRADE ===== */
+var AGENT_INFO = {
+  executive:{name:"Executive & Leadership",url:"/agent/executive",table:"plat_executive_kpis",why:"Rankings, share, growth and market leaders live in the Executive agent."},
+  platform:{name:"Product & Platform Strategy",url:"/agent/platform",table:"plat_platform_performance",why:"Desktop, Mobile Web, Mobile App and deduplicated Total Digital are compared in the Platform agent."},
+  regional:{name:"Regional Marketing & Growth",url:"/agent/regional",table:"plat_regional_audience",why:"Country and region audience reach is handled by the Regional agent."},
+  category:{name:"Media & Category Intelligence",url:"/agent/category",table:"plat_category_benchmarks",why:"Sub-category and domain benchmarks belong to the Category agent."},
+  engagement:{name:"Engagement & Content Analytics",url:"/agent/engagement",table:"plat_content_engagement",why:"Visits, visits per visitor and loyalty are measured by the Engagement agent."},
+  orchestrator:{name:"Tenetic Unified Orchestrator",url:"/agent/orchestrator",table:"all 5 Platinum tables",why:"This question crosses business areas, so the Orchestrator can combine specialist domains."}
+};
+function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Agent finder */
+function agentMatches(card, query, goal){
+  var goalOk = goal==="all" || card.getAttribute("data-goal")===goal;
+  var hay = ((card.getAttribute("data-search")||"")+" "+card.textContent).toLowerCase();
+  var words = String(query||"").toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return goalOk && words.every(function(w){ return hay.indexOf(w)!==-1; });
+}
+(function(){
+  var search=document.getElementById("agentSearch"), status=document.getElementById("finderStatus"), empty=document.getElementById("noResults");
+  var cards=[].slice.call(document.querySelectorAll(".sol-card[data-agent]"));
+  var goal="all"; if(!search) return;
+  function apply(){
+    var shown=0;
+    cards.forEach(function(card){
+      var ok=agentMatches(card,search.value,goal);
+      card.classList.toggle("hidden-card",!ok);
+      card.classList.toggle("match-glow",ok && (goal!=="all" || search.value.trim()!==""));
+      if(ok) shown++;
+    });
+    status.textContent = shown===6 ? "Showing all 6 agents" : "Showing "+shown+" of 6 agents";
+    empty.classList.toggle("show",shown===0);
+  }
+  search.addEventListener("input",apply);
+  document.querySelectorAll(".goal-pill").forEach(function(pill){
+    pill.addEventListener("click",function(){
+      goal=pill.getAttribute("data-goal");
+      document.querySelectorAll(".goal-pill").forEach(function(p){p.setAttribute("aria-pressed",p===pill?"true":"false");});
+      apply();
+    });
+  });
+})();
+
+/* Pipeline explorer */
+/* Pipeline explorer — auto-rotate one by one */
+var PIPELINE = [
+ {name:"Sources",sub:"Comscore inputs",title:"Sources — Comscore Audience Data",body:"Audience, engagement, property, geography and platform data arrive as raw Comscore-style datasets. Nothing is trusted yet: duplicates, missing values, inconsistent spellings and impossible dates are expected and profiled first.",tech:["Comscore Intelligence datasets","Data profiling","Schema contracts"]},
+ {name:"Bronze",sub:"Raw, preserved",title:"Bronze — Raw Data, Preserved As-Is",body:"Raw files land unchanged in Delta tables with ingestion timestamps and source lineage. Keeping the original evidence makes every later correction auditable and replayable.",tech:["Databricks Delta Lake","PySpark ingestion","Audit lineage columns"]},
+ {name:"Silver",sub:"Cleaned & checked",title:"Silver — Cleaned, Standardised, Quality-Gated",body:"Dates are normalised, duplicates removed on the correct grain, categories and platforms standardised, orphan keys filtered, and automated data-quality checks must pass before data moves forward.",tech:["PySpark transformations","Deduplication on grain","Data-quality gates"]},
+ {name:"Gold",sub:"Business model",title:"Gold — Trusted Business Model",body:"Clean data becomes a star schema with dimensions and grain-locked facts. Month-over-month growth, year-over-year growth, audience share and rankings are calculated once, consistently.",tech:["Star schema","MoM / YoY / share / rank","Unity Catalog"]},
+ {name:"Platinum",sub:"Agent-ready",title:"Platinum — One Governed Table per Agent",body:"Five serving tables in workspace.tenetic_platinum are shaped for business questions: executive KPIs, platform performance, regional audience, category benchmarks and content engagement. Total Digital is deduplicated here.",tech:["workspace.tenetic_platinum","5 plat_* tables","Read-only governance"]},
+ {name:"Genie Agents",sub:"Plain English",title:"Genie Agents — Ask in Plain English",body:"Six Databricks Genie agents understand their domain, metric definitions and guardrails — for example, never summing unique visitors across platforms or months, and averaging reach instead of summing it.",tech:["Databricks Genie","Domain instructions","Metric guardrails"]},
+ {name:"Answer",sub:"Chart + SQL",title:"Answer — Summary, Chart, Table, CSV & SQL",body:"Every answer returns a direct summary, key findings, an intelligently chosen chart, a detailed table with CSV export, and expandable SQL so any number can be traced back to its query.",tech:["Interactive visualisation","CSV export","SQL transparency"]}
+];
+(function(){
+  var wrap=document.getElementById("pipeSteps"),
+      detail=document.getElementById("pipeDetail"),
+      bar=document.getElementById("pipeBar");
+  if(!wrap) return;
+
+  var current = 0;
+  var ROTATE_MS = 3500; // Change to 2500 / 4000 / 5000 ms to adjust speed
+  var timer = null;
+  var paused = false;
+
+  PIPELINE.forEach(function(step,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="pipe-step"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", i===0 ? "true":"false");
+    b.innerHTML = escHtml(step.name)+"<small>"+escHtml(step.sub)+"</small>";
+    b.addEventListener("click",function(){
+      select(i);
+      restartTimer();
+    });
+    wrap.appendChild(b);
+  });
+
+  function select(i){
+    current = (i + PIPELINE.length) % PIPELINE.length;
+    var step = PIPELINE[current];
+    [].forEach.call(wrap.children,function(b,j){
+      b.setAttribute("aria-selected", j===current ? "true":"false");
+    });
+    bar.style.width = ((current+1)/PIPELINE.length*100)+"%";
+    detail.style.opacity = "0";
+    setTimeout(function(){
+      detail.innerHTML = "<div><h3>"+escHtml(step.title)+"</h3><p>"+escHtml(step.body)+"</p></div>"+
+        '<div class="pipe-tech"><b>Technology &amp; Controls</b><ul>'+step.tech.map(function(t){return "<li>"+escHtml(t)+"</li>";}).join("")+"</ul></div>";
+      detail.style.opacity = "1";
+    }, 120);
+  }
+
+  function startTimer(){
+    if (reducedMotion || timer) return;
+    timer = setInterval(function(){
+      if (!paused) select(current + 1);
+    }, ROTATE_MS);
+  }
+
+  function restartTimer(){
+    clearInterval(timer);
+    timer = null;
+    startTimer();
+  }
+
+  // Pause auto-rotation while user hovers over the tabs or detail card
+  [wrap, detail].forEach(function(el){
+    el.addEventListener("mouseenter", function(){ paused = true; });
+    el.addEventListener("mouseleave", function(){ paused = false; });
+  });
+
+  select(0);
+  startTimer();
+})();
+
+
+/* Sample answer demo */
+var DEMO = {
+ news:{title:"Sample News Property",rows:[["Desktop",4200,"#2563EB"],["Mobile Web",3600,"#0D9488"],["Mobile App",2900,"#F59E0B"],["Total Digital",6100,"#8B5CF6"]]},
+ retail:{title:"Sample Retail Property",rows:[["Desktop",3100,"#2563EB"],["Mobile Web",3900,"#0D9488"],["Mobile App",4400,"#F59E0B"],["Total Digital",6900,"#8B5CF6"]]},
+ sports:{title:"Sample Sports Property",rows:[["Desktop",2600,"#2563EB"],["Mobile Web",3300,"#0D9488"],["Mobile App",3800,"#F59E0B"],["Total Digital",5600,"#8B5CF6"]]}
+};
+function demoInsight(rows){
+  var total=rows[3][1], sum=rows[0][1]+rows[1][1]+rows[2][1];
+  return {total:total,sum:sum,overlap:sum-total,valid:rows.every(function(r,i){return i===3 || total>=r[1];})};
+}
+(function(){
+  var bars=document.getElementById("demoBars"), note=document.getElementById("demoNote");
+  if(!bars) return;
+  function render(key){
+    var d=DEMO[key], max=Math.max.apply(null,d.rows.map(function(r){return r[1];}));
+    bars.innerHTML = d.rows.map(function(r){
+      return '<div class="bar-row"><label>'+escHtml(r[0])+'</label><div class="bar-track"><div class="bar-fill" data-w="'+(r[1]/max*100)+'" style="background:'+r[2]+'"></div></div><div class="bar-val">'+r[1].toLocaleString()+'K</div></div>';
+    }).join("");
+    requestAnimationFrame(function(){ bars.querySelectorAll(".bar-fill").forEach(function(f){ f.style.width=f.getAttribute("data-w")+"%"; }); });
+    var ins=demoInsight(d.rows);
+    note.innerHTML = "<strong>"+escHtml(d.title)+" (sample):</strong> platform values sum to "+ins.sum.toLocaleString()+"K, but deduplicated Total Digital is "+ins.total.toLocaleString()+"K. The "+ins.overlap.toLocaleString()+"K difference is people counted on more than one platform — which is why unique visitors must never be summed across platforms. Total Digital is greater than or equal to each single platform.";
+  }
+  document.querySelectorAll("[data-demo]").forEach(function(tab){
+    tab.addEventListener("click",function(){
+      document.querySelectorAll("[data-demo]").forEach(function(t){t.setAttribute("aria-selected",t===tab?"true":"false");});
+      render(tab.getAttribute("data-demo"));
+    });
+  });
+  render("news");
+})();
+
+/* Guided question gallery */
+var GALLERY = {
+ executive:["Who are the top 10 properties by unique visitors in the latest month?","Which properties gained the most audience share month over month?","Show year-over-year audience growth for the leading properties","Which property is the market leader by reach in the latest month?"],
+ platform:["Compare Desktop, Mobile Web, Mobile App and Total Digital for the leading properties","Which platform has the highest average reach percentage?","Which properties are strongest on Mobile App versus Desktop?","How does Total Digital compare with each individual platform?"],
+ regional:["Which countries have the largest Total Digital audience?","Compare audience reach between India and the United States","Which regions are growing fastest month over month?","Show the top markets by average reach percentage"],
+ category:["Benchmark News and Retail subcategories by unique visitors","Which domains lead each subcategory in the latest month?","Compare subcategory audience share across markets","Which category has the highest average reach?"],
+ engagement:["Which properties have the most total visits?","Show visits per visitor for the leading properties","Compare audience size with engagement depth","Which platform drives the highest visits per visitor?"],
+ orchestrator:["Compare platform reach by country and category with engagement","Overall business performance across rankings, platforms and regions","Where is the biggest marketing opportunity across category and region?","Combine audience, platform and engagement leaders in one view"]
+};
+(function(){
+  var tabs=document.getElementById("galleryTabs"), panels=document.getElementById("galleryPanels");
+  if(!tabs) return;
+  Object.keys(GALLERY).forEach(function(key,i){
+    var tab=document.createElement("button");
+    tab.type="button"; tab.className="gallery-tab"; tab.setAttribute("role","tab");
+    tab.setAttribute("aria-selected", i===0?"true":"false");
+    tab.textContent = AGENT_INFO[key].name.replace("Tenetic ","");
+    var panel=document.createElement("div");
+    panel.className="gallery-panel"+(i===0?" show":"");
+    panel.innerHTML = GALLERY[key].map(function(q){
+      return '<a class="q-link" href="'+AGENT_INFO[key].url+'?q='+encodeURIComponent(q)+'"><span>'+escHtml(q)+'</span><span aria-hidden="true">&rarr;</span></a>';
+    }).join("");
+    tab.addEventListener("click",function(){
+      [].forEach.call(tabs.children,function(t){t.setAttribute("aria-selected",t===tab?"true":"false");});
+      [].forEach.call(panels.children,function(p){p.classList.toggle("show",p===panel);});
+    });
+    tabs.appendChild(tab); panels.appendChild(panel);
+  });
+})();
+
+/* Metric integrity rule cards */
+var INTEGRITY = [
+ ["Unique Visitors Are Non-Additive","The same person can appear on Desktop, Mobile Web and Mobile App.","Never sum unique visitors across platforms or months. Use the deduplicated Total Digital audience for the true person-level reach."],
+ ["Reach % Is Averaged","Reach is a percentage of the internet universe, not a count.","Average reach percentage across properties or markets. Summing percentages would produce impossible values above 100%."],
+ ["Total Digital Is Deduplicated","Total Digital is the union of platform audiences, with overlap removed once.","Total Digital must be greater than or equal to each single platform — and less than their simple sum when audiences overlap."],
+ ["Latest Month by Default","Rankings only make sense inside one reporting period.","Executive rankings default to the latest available month, with MoM and YoY growth calculated from governed Gold-layer definitions."]
+];
+(function(){
+  var grid=document.getElementById("integrityGrid"); if(!grid) return;
+  INTEGRITY.forEach(function(card){
+    var article=document.createElement("article");
+    article.className="rule-card reveal";
+    var title=document.createElement("h3"); title.textContent=card[0];
+    var front=document.createElement("p"); front.textContent=card[1];
+    var panel=document.createElement("div"); panel.className="rule-panel";
+    var panelTitle=document.createElement("b"); panelTitle.textContent="The Rule";
+    var rule=document.createElement("p"); rule.textContent=card[2];
+    panel.appendChild(panelTitle); panel.appendChild(rule);
+    var toggle=document.createElement("button");
+    toggle.type="button"; toggle.className="rule-toggle";
+    toggle.setAttribute("aria-expanded","false");
+    toggle.textContent="See the rule";
+    toggle.addEventListener("click",function(){
+      var open=panel.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open?"true":"false");
+      toggle.textContent=open?"Hide the rule":"See the rule";
+    });
+    article.appendChild(title); article.appendChild(front);
+    article.appendChild(toggle); article.appendChild(panel);
+    grid.appendChild(article);
+  });
+})();
+
+/* FAQ */
+var FAQS = [
+ ["How does Genie answer my question?","You ask in plain English. The specialist Genie agent uses its governed Platinum table, metric definitions and guardrails to generate read-only SQL, run it on Databricks, and return a summary with a chart, detailed table, CSV export and the exact SQL used."],
+ ["Where does the data come from?","Comscore-style audience data flows through a Databricks Medallion pipeline — Bronze raw, Silver cleaned and quality-gated, Gold business model, then Platinum serving tables in workspace.tenetic_platinum governed by Unity Catalog."],
+ ["Why is there one agent per business area?","Each specialist focuses on one Platinum table and one set of business definitions, which makes answers more accurate. The Unified Orchestrator is there when a question genuinely crosses rankings, platforms, regions, categories and engagement."],
+ ["Can I trust and verify a number?","Yes. Every answer keeps its detailed data table and expandable SQL, metric rules prevent double-counting unique visitors and reach, and CSV export lets you audit the exact rows behind the chart."],
+ ["Do I need to know SQL?","No. Guided questions on each agent page help you start in plain English. SQL is available for transparency, never required to get an answer."]
+];
+(function(){
+  var list=document.getElementById("faqList"); if(!list) return;
+  FAQS.forEach(function(faq){
+    var item=document.createElement("div"); item.className="faq-item reveal";
+    var btn=document.createElement("button"); btn.type="button"; btn.className="faq-q"; btn.setAttribute("aria-expanded","false");
+    btn.innerHTML = "<span>"+escHtml(faq[0])+'</span><span class="faq-icon" aria-hidden="true">+</span>';
+    var ans=document.createElement("div"); ans.className="faq-a"; ans.textContent=faq[1];
+    btn.addEventListener("click",function(){
+      var open=item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open?"true":"false");
+    });
+    item.appendChild(btn); item.appendChild(ans); list.appendChild(item);
+  });
+})();
+
+/* Reveal, counters, tilt, nav highlight, back-to-top */
+(function(){
+  var revealEls=document.querySelectorAll(".reveal, .ops-card, .sol-card, .lead-card, .kpi-box");
+  revealEls.forEach(function(el){ el.classList.add("reveal"); });
+  if ("IntersectionObserver" in window && !reducedMotion){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    },{threshold:.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+  var counters=document.querySelectorAll("[data-count]");
+  function runCounter(el){
+    var target=+el.getAttribute("data-count");
+    if(reducedMotion){ el.textContent=target; return; }
+    var start=null;
+    function step(ts){ if(!start)start=ts; var p=Math.min((ts-start)/900,1); el.textContent=Math.round(target*p); if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window){
+    var cio=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){runCounter(e.target);cio.unobserve(e.target);}});},{threshold:.5});
+    counters.forEach(function(el){cio.observe(el);});
+  } else counters.forEach(runCounter);
+
+  if (!reducedMotion && window.matchMedia("(hover:hover)").matches){
+    document.querySelectorAll(".sol-card").forEach(function(card){
+      card.addEventListener("mousemove",function(e){
+        var r=card.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform="perspective(900px) rotateX("+(-y*4)+"deg) rotateY("+(x*4)+"deg) translateY(-2px)";
+      });
+      card.addEventListener("mouseleave",function(){ card.style.transform=""; });
+    });
+  }
+  var back=document.getElementById("backTop");
+  var sections=[["agents","/agent/executive"],["pipeline",null],["demo",null],["questions",null],["integrity",null],["leadership",null],["faq",null]];
+  window.addEventListener("scroll",function(){
+    back.classList.toggle("show", window.scrollY>700);
+  },{passive:true});
+  back.addEventListener("click",function(){ window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"}); });
+})();
+</script>
+
+</body>
+</html>
