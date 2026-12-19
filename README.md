@@ -60,7 +60,7 @@ worker counts separately. For strict limits use a shared store (e.g. Redis).
 - **Slow first answer (10–45s)** → Serverless SQL Warehouse cold start; normal.
 - **429** → rate limit (portal or Databricks); wait a minute.
 
-## UI v4 (current)
+## UI  (current)
 Compact horizontal navigation (Home + 6 agents) on every page — no sidebar.
 Home is a simple launchpad: welcome heading and six agent cards.
 Each agent page has a plain-English "What This Agent Helps You Do" section,
